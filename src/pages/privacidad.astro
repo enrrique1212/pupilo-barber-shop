@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { business, primaryPhone } from '../config/business';
+import { features } from '../config/features';
+import { path } from '../lib/url';
+---
+<Base title={`Política de privacidad | ${business.name}`} description={`Cómo maneja tus datos ${business.name}.`}>
+  <header class="wrap"><a href={path()} aria-label="Volver al inicio"><img src={path('marca/logo-mini.webp')} width="64" height="73" alt={business.name} /></a></header>
+  <main class="wrap">
+    <h1 class="title">Política de privacidad</h1>
+    <h2>Qué datos pedimos</h2>
+    <p>Al solicitar una cita pedimos tu nombre, tu teléfono y, si quieres, un comentario. Nada más.</p>
+    <h2>Qué hacemos con ellos</h2>
+    {features.backendBooking
+      ? <p>Se guardan en la agenda de la barbería para confirmar y organizar tu cita. Solo el personal autorizado puede verlos.</p>
+      : <p>Esta página no los guarda en ningún servidor. Se usan para escribir el mensaje que tú envías por WhatsApp. Mientras tengas abierta la pestaña, tu navegador los recuerda para que no tengas que repetirlos.</p>}
+    <p>No vendemos ni compartimos tus datos con terceros para publicidad.</p>
+    <h2>Servicios de terceros</h2>
+    <p>Si abres WhatsApp, Instagram, Google Maps o el mapa interactivo, se aplican las políticas de esos servicios. El mapa interactivo solo se carga cuando lo pides.</p>
+    {features.analytics && <p>Con tu permiso usamos Google Analytics para contar visitas y clics. Nunca enviamos tu nombre, tu teléfono ni tus comentarios.</p>}
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir que corrijan o borren tus datos en cualquier momento{primaryPhone ? <>, llamando o escribiendo al <a href={`tel:${primaryPhone.e164}`}>{primaryPhone.display}</a></> : ''}. La Ley 172-13 de la República Dominicana protege tus datos personales.</p>
+  </main>
+  <Footer home={false} />
+</Base>
+<style>
+  header{padding-block:1.25rem}
+  main{max-width:68ch;margin-inline:auto;padding-block:2rem 6rem}
+  .title{font-size:clamp(2.8rem,8vw,5rem);margin-bottom:2.5rem}
+  h2{font:600 1.8rem/1.1 var(--font-display);margin:2.2rem 0 .5rem}
+  p{color:#d6d2c9;margin-bottom:.8rem}
+  p a{text-decoration:underline}
+</style>

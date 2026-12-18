@@ -1,0 +1,38 @@
+---
+import { business, location, mapsUrl, primaryPhone, whatsappNumber } from '../config/business';
+import { publicHours } from '../data/hours';
+import { whatsappUrl } from '../lib/booking';
+import Icon from './Icon.astro';
+---
+<section class="strip" aria-label="Información rápida">
+  <div class="wrap row">
+    {publicHours && (
+      <a href="#horario"><Icon name="Clock" /><span><b>Horario de hoy</b><span data-today>&nbsp;</span></span></a>
+    )}
+    {mapsUrl && location && (
+      <a href={mapsUrl} target="_blank" rel="noopener" data-track="mapa_clic"><Icon name="MapPin" /><span><b>Cómo llegar</b><span>{location.city}, {location.province}</span></span></a>
+    )}
+    {primaryPhone && (
+      <a href={`tel:${primaryPhone.e164}`} data-track="llamar_clic"><Icon name="Phone" /><span><b>Llamar</b><span class="num">{primaryPhone.display}</span></span></a>
+    )}
+    {whatsappNumber && (
+      <a href={whatsappUrl(whatsappNumber, `Hola, ${business.name}. Quisiera hacer una consulta.`)} target="_blank" rel="noopener" data-track="whatsapp_abierto" data-from="franja"><Icon name="WhatsApp" /><span><b>WhatsApp</b><span>Escríbenos</span></span></a>
+    )}
+  </div>
+</section>
+<style>
+  .strip{border-block:1px solid var(--line);background:var(--carbon)}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  a{display:flex;align-items:center;gap:1rem;min-height:92px;padding-block:1rem;transition:color var(--t-micro)}
+  a>:global(svg){flex:none;color:var(--gold);transition:transform var(--t-ui) var(--ease)}
+  a>span{display:grid;line-height:1.45}
+  b{font-weight:600}
+  a>span>span{color:var(--muted);font-size:.9375rem}
+  @media (hover:hover){a:hover{color:var(--champagne)}a:hover>:global(svg){transform:translateY(-3px)}}
+  @media (max-width:620px){
+    .row{grid-template-columns:1fr 1fr;gap:0 1rem}
+    a{min-height:0;padding-block:1.15rem;align-items:flex-start;gap:.75rem}
+    a:nth-child(n+3){border-top:1px solid var(--line)}
+    a>span>span{font-size:.875rem}
+  }
+</style>

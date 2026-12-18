@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import barlow7 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import barlow6 from '@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { business } from '../config/business';
+import { DEMO } from '../config/features';
+import { theme, themeCss } from '../config/theme';
+import { path } from '../lib/url';
+
+interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: object[] }
+const { title, description, image = path('marca/compartir.jpg'), noindex = false, schema = [] } = Astro.props;
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname.replace(/index\.html$/, ''), site).href : undefined;
+const og = site ? new URL(image, site).href : image;
+const fonts = `
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(${barlow7}) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(${barlow6}) format('woff2')}
+@font-face{font-family:'Manrope Variable';font-weight:200 800;font-display:swap;src:url(${manrope}) format('woff2')}`;
+---
+<!doctype html>
+<html lang="es-DO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(DEMO || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={theme.colors.obsidian} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Logotipo de ${business.name} en su local`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <link rel="icon" type="image/png" href={path('marca/favicon.png')} />
+    <link rel="apple-touch-icon" href={path('marca/apple-touch-icon.png')} />
+    <link rel="manifest" href={path('site.webmanifest')} />
+    <link rel="preload" href={barlow7} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <style set:html={themeCss + fonts} is:inline />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <slot name="head" />
+    {schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body><slot /></body>
+</html>

@@ -1,0 +1,109 @@
+---
+import { getImage } from 'astro:assets';
+import { gallery, galleryIsReference, styleLabels, type Style } from '../data/gallery';
+import { photo } from '../lib/images';
+import Book from './Book.astro';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+import Lineas from './Lineas.astro';
+const styles = (Object.keys(styleLabels) as Style[]).filter((s) => gallery.some((g) => g.styles.includes(s)));
+const items = await Promise.all(gallery.map(async (g) => ({
+  ...g,
+  large: (await getImage({ src: photo(g.image), width: Math.min(1400, photo(g.image).width), format: 'webp', quality: 74 })).src,
+  ratio: photo(g.image).width / photo(g.image).height,
+})));
+---
+<section class="section" id="galeria" data-section data-view="galeria_vista">
+  <div class="wrap">
+    <header>
+      {galleryIsReference
+        ? <Lineas lines={['Encuentra', 'tu próximo *corte.*']} />
+        : <Lineas lines={['El trabajo', 'habla por *nosotros.*']} />}
+      {galleryIsReference && (
+        <p class="tag" data-demo data-reveal>Fotos de referencia de un banco de imágenes. No son trabajos de la barbería: aquí irán los suyos.</p>
+      )}
+      <div class="chips" role="group" aria-label="Filtrar por estilo" data-reveal>
+        <button class="chip" type="button" aria-pressed="true" data-style-filter="">Todos</button>
+        {styles.map((s) => <button class="chip" type="button" aria-pressed="false" data-style-filter={s}>{styleLabels[s]}</button>)}
+      </div>
+    </header>
+
+    <ul class="grid" data-gallery>
+      {items.map((g, i) => (
+        <li class={g.size ?? 'normal'} data-styles={g.styles.join(' ')} data-item={g.id} style={`--i:${i % 3};view-transition-name:g-${g.id}`} data-reveal>
+          <figure>
+            <button type="button" class="open" data-open={i} data-large={g.large} data-ratio={g.ratio.toFixed(4)} data-title={g.title} data-author={g.credit?.author} data-author-url={g.credit?.url} data-service={g.serviceId} aria-label={`Ampliar: ${g.title}`}>
+              <Foto name={g.image} alt={g.alt} sizes="(min-width:1000px) 40vw, (min-width:620px) 48vw, 92vw" />
+            </button>
+            <figcaption>
+              <span>{g.title}</span>
+              <Book from="galeria" service={g.serviceId} style={g.id} class="want" label={`Quiero este corte: ${g.title}`}>Quiero este corte</Book>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="sr" role="status" data-gallery-status></p>
+  </div>
+</section>
+
+<dialog class="box" data-lightbox aria-label="Foto ampliada">
+  <div class="stage" data-stage><img alt="" data-box-img /></div>
+  <div class="cap">
+    <div><p class="t" data-box-title></p><p class="c" data-box-credit></p></div>
+    <Book from="galeria" class="btn" data-box-book><span>Quiero este corte</span></Book>
+  </div>
+  <button class="ic close" type="button" aria-label="Cerrar" data-box-close><Icon name="X" size={26} /></button>
+  <button class="ic prev" type="button" aria-label="Foto anterior" data-box-step="-1"><Icon name="ArrowLeft" size={26} /></button>
+  <button class="ic next" type="button" aria-label="Foto siguiente" data-box-step="1"><Icon name="ArrowRight" size={26} /></button>
+</dialog>
+
+<style>
+  #galeria{background:var(--carbon)}
+  header{display:grid;gap:1.25rem;margin-bottom:clamp(2rem,4vw,3.5rem)}
+  .grid{display:grid;gap:1rem .75rem;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense}
+  figure{height:100%;display:flex;flex-direction:column}
+  .open{position:relative;display:block;flex:1;overflow:hidden;background:var(--graphite);aspect-ratio:4/5;width:100%}
+  .open :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.1s var(--ease)}
+  figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600}
+  .want{display:inline-flex;align-items:center;min-height:48px;color:var(--gold);white-space:nowrap}
+  @media (max-width:619px){
+    li.ancha{grid-column:1/-1}
+    li.ancha .open{aspect-ratio:5/4}
+    li:not(.ancha) figcaption{flex-direction:column;align-items:flex-start;gap:0;padding-top:.6rem;line-height:1.3}
+    .want{font-size:.9375rem}
+  }
+  @media (min-width:620px){.grid{gap:1.5rem 1.25rem}}
+  @media (min-width:1000px){
+    .grid{grid-template-columns:repeat(12,1fr);grid-auto-rows:92px;grid-auto-flow:dense;gap:1.1rem 1.25rem}
+    .open{aspect-ratio:auto}
+    li{grid-column:span 4;grid-row:span 4}
+    li.alta{grid-column:span 4;grid-row:span 6}
+    li.ancha{grid-column:span 8;grid-row:span 4}
+  }
+  @media (hover:hover){
+    .open:hover :global(img){transform:scale(1.045)}
+    .want:hover{color:var(--champagne)}
+  }
+
+  .box{position:fixed;inset:0;width:100%;height:100dvh;background:rgb(6 6 6/.96);overflow:hidden}
+  .box[open]{display:grid;grid-template-rows:1fr auto;animation:lit .36s var(--ease)}
+  .box::backdrop{background:none}
+  @keyframes lit{from{opacity:0}}
+  .stage{display:grid;place-items:center;min-height:0;padding:calc(env(safe-area-inset-top) + 4.25rem) 1rem 1rem;touch-action:pan-y pinch-zoom}
+  .stage img{max-height:100%;width:auto;max-width:100%;min-height:0;object-fit:contain;transition:opacity var(--t-micro),transform var(--t-ui) var(--ease)}
+  .stage img.swap{opacity:0;transform:translateX(calc(var(--dir,1)*28px));transition:none}
+  .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1.25rem,4vw,3rem) calc(env(safe-area-inset-bottom) + 1.5rem)}
+  .t{font:600 1.9rem/1.05 var(--font-display);text-transform:uppercase}
+  .c{color:var(--muted);font-size:.875rem}
+  .c :global(a){text-decoration:underline;text-underline-offset:3px}
+  .ic{position:absolute;width:52px;height:52px;display:grid;place-items:center;background:rgb(9 9 9/.6)}
+  .ic:hover{color:var(--champagne)}
+  .close{top:calc(env(safe-area-inset-top) + .5rem);right:.75rem}
+  .prev{left:.5rem;top:46%}.next{right:.5rem;top:46%}
+  @media (max-width:620px){.cap>:global(.btn){width:100%}}
+</style>
+<style is:global>
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+</style>

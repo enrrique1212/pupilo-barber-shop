@@ -1,0 +1,24 @@
+---
+import { transformations } from '../data/beforeAfter';
+import Comparador from './Comparador.astro';
+import Foto from './Foto.astro';
+import Lineas from './Lineas.astro';
+---
+<section class="section" id="antes-despues" data-section>
+  <div class="wrap">
+    <Lineas lines={['Antes', 'y *después.*']} />
+    <ul>
+      {transformations.map((t) => (
+        <li data-reveal><div class="fr"><Comparador label={`Comparar antes y después: ${t.title}`} left="Antes" right="Después">
+          <Foto slot="antes" name={t.before} alt={`Antes. ${t.alt}`} sizes="(min-width:900px) 50vw, 92vw" />
+          <Foto slot="despues" name={t.after} alt={`Después. ${t.alt}`} sizes="(min-width:900px) 50vw, 92vw" />
+        </Comparador></div><p>{t.title}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2rem;margin-top:3rem}
+  .fr{aspect-ratio:4/5;max-height:80svh;width:100%}
+  p{margin-top:.8rem;font-weight:600}
+</style>

@@ -1,0 +1,9 @@
+---
+/** Titular que se revela línea por línea. "*palabra*" va en dorado. */
+interface Props { lines: string[]; as?: 'h1' | 'h2'; class?: string; id?: string; [k: string]: unknown }
+const { lines, as: Tag = 'h2', class: cls = 'title', id, ...rest } = Astro.props;
+const html = (s: string) => s.replace(/\*(.+?)\*/g, '<span class="gold">$1</span>');
+---
+<Tag class={cls} id={id} data-reveal="lines" {...rest}>
+  {lines.map((l, i) => <span class="ln" style={`--l:${i}`}><span set:html={html(l) + (i < lines.length - 1 ? ' ' : '')} /></span>)}
+</Tag>

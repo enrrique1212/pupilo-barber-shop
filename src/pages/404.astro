@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../config/business';
+import { path } from '../lib/url';
+---
+<Base title={`Página no encontrada | ${business.name}`} description="Esta página no existe." noindex>
+  <main class="wrap">
+    <img src={path('marca/logo.webp')} width="140" height="159" alt={business.name} />
+    <h1 class="title">Aquí no hay nadie en la silla</h1>
+    <p class="lead">La página que buscas no existe o cambió de lugar.</p>
+    <a class="btn" href={path()}><span>Ir al inicio</span></a>
+  </main>
+</Base>
+<style>main{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:1.5rem;padding-block:3rem}.title{max-width:11ch}</style>

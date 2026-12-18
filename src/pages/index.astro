@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Franja from '../components/Franja.astro';
+import Promociones from '../components/Promociones.astro';
+import Servicios from '../components/Servicios.astro';
+import Galeria from '../components/Galeria.astro';
+import AntesDespues from '../components/AntesDespues.astro';
+import Experiencia from '../components/Experiencia.astro';
+import Equipo from '../components/Equipo.astro';
+import Resenas from '../components/Resenas.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Preguntas from '../components/Preguntas.astro';
+import InstagramSeccion from '../components/InstagramSeccion.astro';
+import Cierre from '../components/Cierre.astro';
+import Footer from '../components/Footer.astro';
+import BarraMovil from '../components/BarraMovil.astro';
+import Consentimiento from '../components/Consentimiento.astro';
+import { business, location } from '../config/business';
+import { features } from '../config/features';
+import { barbers } from '../data/barbers';
+import { transformations } from '../data/beforeAfter';
+import { gallery } from '../data/gallery';
+import { publicHours } from '../data/hours';
+import { services } from '../data/services';
+import { faqSchema, localBusiness } from '../lib/schema';
+import { path } from '../lib/url';
+
+const place = location ? ` en ${location.city}` : '';
+const title = `${business.name} | Barbería${place}`;
+const description = [
+  `Barbería${place}: cortes, fade y barba.`,
+  services.length && 'Mira los precios y solicita tu cita por WhatsApp.',
+  publicHours?.[0] && 'Abierto los domingos.',
+].filter(Boolean).join(' ');
+---
+<Base title={title} description={description} schema={[localBusiness(Astro.site, path('marca/compartir.jpg')), faqSchema()]}>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <Preloader />
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Franja />
+    {features.promotions && <Promociones />}
+    {services.length > 0 && <Servicios />}
+    {features.gallery && gallery.length > 0 && <Galeria />}
+    {features.beforeAfter && transformations.length > 0 && <AntesDespues />}
+    <Experiencia />
+    {features.team && barbers.length > 0 && <Equipo />}
+    {features.reviews && <Resenas />}
+    <Ubicacion />
+    <Preguntas />
+    {features.instagram && <InstagramSeccion />}
+    <Cierre />
+  </main>
+  <Footer />
+  <BarraMovil />
+  {features.analytics && <Consentimiento />}
+</Base>
+<script>import '../scripts/main';</script>

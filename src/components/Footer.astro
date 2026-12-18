@@ -1,0 +1,68 @@
+---
+import { addressLine, business, mapsUrl, visiblePhones, whatsappNumber } from '../config/business';
+import { DEMO } from '../config/features';
+import { gallery } from '../data/gallery';
+import { publicHours } from '../data/hours';
+import { services } from '../data/services';
+import { whatsappUrl } from '../lib/booking';
+import { groupedHours, hoursText } from '../lib/time';
+import { path } from '../lib/url';
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const h = (id: string) => (home ? `#${id}` : path(`#${id}`));
+---
+<footer>
+  <div class="wrap grid">
+    <div class="brand">
+      <img src={path('marca/logo.webp')} width="150" height="170" loading="lazy" alt={business.name} />
+      <p>{business.description}</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <h2>Página</h2>
+      <ul>
+        {services.length > 0 && <li><a href={h('servicios')}>Servicios</a></li>}
+        {gallery.length > 0 && <li><a href={h('galeria')}>Galería</a></li>}
+        <li><a href={h('experiencia')}>El local</a></li>
+        <li><a href={h('ubicacion')}>Ubicación</a></li>
+        <li><a href={h('preguntas')}>Preguntas</a></li>
+      </ul>
+    </nav>
+    {services.length > 0 && <div><h2>Servicios</h2><ul>{services.slice(0, 5).map((s) => <li><a href={h('servicios')}>{s.name}</a></li>)}</ul></div>}
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        {visiblePhones.map((p) => <li><a class="num" href={`tel:${p.e164}`} data-track="llamar_clic">{p.display}</a></li>)}
+        {whatsappNumber && <li><a href={whatsappUrl(whatsappNumber, `Hola, ${business.name}. Quisiera hacer una consulta.`)} target="_blank" rel="noopener" data-track="whatsapp_abierto" data-from="pie">WhatsApp</a></li>}
+        <li><a href={business.instagram.url} target="_blank" rel="noopener" data-track="instagram_clic">Instagram</a></li>
+        {mapsUrl && <li><a href={mapsUrl} target="_blank" rel="noopener" data-track="mapa_clic">Google Maps</a></li>}
+        {addressLine && <li class="txt">{addressLine}</li>}
+      </ul>
+    </div>
+    {publicHours && <div><h2>Horario</h2><dl>{groupedHours(publicHours).map((g) => <><dt>{g.label}</dt><dd class="num">{hoursText(g.hours)}</dd></>)}</dl></div>}
+  </div>
+  <div class="wrap low">
+    <p>© <span data-year>{new Date().getFullYear()}</span> {business.name}</p>
+    <a href={path('privacidad')}>Política de privacidad</a>
+    {business.credit && <a href={business.credit.url} target="_blank" rel="noopener">{business.credit.label}</a>}
+    <a class="up" href={home ? '#inicio' : path()}>{home ? 'Volver arriba' : 'Volver al inicio'}</a>
+  </div>
+  {DEMO && <p class="wrap demo">Versión de demostración. Los precios, el horario y la ubicación están por confirmar, y las fotos de cortes son de referencia.</p>}
+</footer>
+<style>
+  footer{background:var(--obsidian);border-top:1px solid var(--line);padding-block:clamp(3.5rem,7vw,6rem) calc(2rem + var(--bar))}
+  .grid{display:grid;gap:2.5rem 2rem;grid-template-columns:1fr 1fr}
+  .brand{grid-column:1/-1}
+  .brand img{width:150px}
+  .brand p{color:var(--muted);max-width:32ch;margin-top:1.1rem}
+  h2{font:600 1.35rem/1 var(--font-display);text-transform:uppercase;margin-bottom:.6rem}
+  li a,.txt{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+  .txt{min-height:0;padding-block:.6rem;line-height:1.4}
+  a:hover{color:var(--champagne)}
+  dt{margin-top:.5rem}dd{color:var(--muted)}
+  .low{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 2rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--muted);font-size:.9375rem}
+  .low a{display:inline-flex;align-items:center;min-height:44px}
+  .up{margin-left:auto}
+  .demo{font-size:.8125rem;color:var(--muted);margin-top:1rem}
+  @media (min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media (min-width:1100px){.grid{grid-template-columns:2fr 1fr 1fr 1.2fr 1.3fr}.brand{grid-column:auto}}
+</style>

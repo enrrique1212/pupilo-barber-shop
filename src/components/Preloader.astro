@@ -1,0 +1,38 @@
+---
+/**
+ * Entrada de marca: solo en la primera visita de la sesión, 1.1 s como máximo.
+ * No espera por nada: la página carga y se puede usar por debajo.
+ */
+import { path } from '../lib/url';
+const logo = path('marca/logo.webp');
+---
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    try {
+      if (sessionStorage.getItem('pupilo:visto') || matchMedia('(prefers-reduced-motion:reduce)').matches || location.hash) return;
+      sessionStorage.setItem('pupilo:visto', '1');
+    } catch (e) { return; }
+    d.classList.add('pre');
+    setTimeout(function () { var p = document.querySelector('.preloader'); if (p) p.remove(); }, 1400);
+  })();
+</script>
+<div class="preloader" aria-hidden="true" style={`--logo:url(${logo})`}>
+  <svg viewBox="0 0 400 440" fill="none"><path pathLength="1" d="M200 6 388 113V327L200 434 12 327V113z" /></svg>
+  <div class="mark"><img src={logo} width="400" height="453" alt="" crossorigin="anonymous" fetchpriority="high" /><i></i></div>
+</div>
+<style is:global>
+  .preloader{display:none}
+  .pre{--pre:.85s}
+  .pre .preloader{position:fixed;inset:0;z-index:90;background:var(--obsidian);display:grid;place-items:center;pointer-events:none;animation:pre-out .25s .85s linear both}
+  .preloader>*{grid-area:1/1}
+  .preloader svg{width:min(74vw,340px);stroke:var(--led);stroke-width:1.5}
+  .preloader path{stroke-dasharray:1;animation:pre-draw .8s var(--ease) both}
+  .preloader .mark{position:relative;width:min(46vw,210px);animation:pre-mark .6s .05s var(--ease) both}
+  .preloader .mark img{width:100%}
+  .preloader .mark i{position:absolute;inset:0;mask:var(--logo) center/100% 100% no-repeat;-webkit-mask:var(--logo) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 40%,#fff 50%,transparent 60%) no-repeat -80% 0/60% 100%;animation:pre-shine .65s .3s ease-out both}
+  @keyframes pre-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes pre-mark{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+  @keyframes pre-shine{to{background-position:190% 0}}
+  @keyframes pre-out{to{opacity:0;visibility:hidden}}
+</style>

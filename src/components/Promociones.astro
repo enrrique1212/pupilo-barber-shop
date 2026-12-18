@@ -1,0 +1,23 @@
+---
+import { promotions } from '../data/promotions';
+import Book from './Book.astro';
+---
+{promotions.length > 0 && (
+  <section class="wrap" aria-label="Promociones" data-promos>
+    {promotions.map((p) => (
+      <p data-from={p.from} data-to={p.to} hidden><b>{p.title}</b> {p.detail}
+        <Book from="promocion" service={p.serviceId} class="link gold"><span>Reservar</span></Book></p>
+    ))}
+  </section>
+)}
+<script>
+  import { localNow } from '../lib/time';
+  const { date } = localNow();
+  document.querySelectorAll<HTMLElement>('[data-promos] [data-from]').forEach((p) => {
+    p.hidden = date < p.dataset.from! || date > p.dataset.to!;
+  });
+</script>
+<style>
+  p:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding-block:1.25rem;border-bottom:1px solid var(--line)}
+  b{font:600 1.6rem/1 var(--font-display);text-transform:uppercase;color:var(--champagne)}
+</style>

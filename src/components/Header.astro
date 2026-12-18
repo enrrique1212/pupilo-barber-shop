@@ -1,0 +1,84 @@
+---
+import { business, mapsUrl, primaryPhone } from '../config/business';
+import { features } from '../config/features';
+import { barbers } from '../data/barbers';
+import { gallery } from '../data/gallery';
+import { services } from '../data/services';
+import { path } from '../lib/url';
+import Book from './Book.astro';
+import Icon from './Icon.astro';
+const nav = [
+  ['inicio', 'Inicio', true],
+  ['servicios', 'Servicios', services.length > 0],
+  ['galeria', 'Galería', features.gallery && gallery.length > 0],
+  ['experiencia', 'El local', !(features.team && barbers.length)],
+  ['equipo', 'Equipo', features.team && barbers.length > 0],
+  ['ubicacion', 'Ubicación', true],
+].filter((n) => n[2]) as [string, string, boolean][];
+---
+<header class="head" data-head>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label={`${business.name}, inicio`}><img src={path('marca/logo-mini.webp')} width="58" height="66" alt="" /></a>
+    <nav aria-label="Principal">
+      <ul>{nav.map(([id, label]) => <li><a href={`#${id}`} data-nav={id}>{label}</a></li>)}</ul>
+    </nav>
+    <Book from="navbar" class="btn small"><span>Reservar cita</span></Book>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-haspopup="dialog" data-menu-open><i></i><i></i></button>
+  </div>
+</header>
+
+<dialog class="menu" data-menu aria-label="Menú">
+  <div class="menu-in">
+    <button class="x" type="button" aria-label="Cerrar menú" data-menu-close><Icon name="X" size={28} /></button>
+    <ul>{nav.map(([id, label], i) => <li style={`--i:${i}`}><a href={`#${id}`} data-menu-close>{label}</a></li>)}</ul>
+    <div class="menu-foot" style={`--i:${nav.length}`}>
+      <Book from="menu"><span>Reservar cita</span></Book>
+      <p>
+        {primaryPhone && <a class="link" href={`tel:${primaryPhone.e164}`} data-track="llamar_clic"><span>{primaryPhone.display}</span></a>}
+        <a class="link" href={business.instagram.url} target="_blank" rel="noopener" data-track="instagram_clic"><span>Instagram</span></a>
+        {mapsUrl && <a class="link" href={mapsUrl} target="_blank" rel="noopener" data-track="mapa_clic"><span>Cómo llegar</span></a>}
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .head{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top)}
+  .head::before{content:"";position:absolute;inset:0;background:rgb(12 12 12/.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgb(245 243 238/.09);opacity:0;transition:opacity var(--t-ui)}
+  .head[data-solid]::before{opacity:1}
+  .bar{position:relative;display:flex;align-items:center;gap:2rem;height:88px;transition:height var(--t-ui) var(--ease)}
+  .logo img{height:66px;width:auto;transition:transform var(--t-ui) var(--ease);transform-origin:0 50%}
+  .head[data-solid] .bar{height:72px}
+  .head[data-solid] .logo img{transform:scale(.84)}
+  nav{margin-left:auto}
+  nav ul{display:flex;gap:2rem}
+  nav a{position:relative;display:flex;align-items:center;min-height:44px;font-weight:600;font-size:.9375rem;color:#d6d2c9;transition:color var(--t-micro)}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:100% 50%;transition:transform var(--t-ui) var(--ease)}
+  nav a:hover,nav a[aria-current]{color:var(--white)}
+  nav a:hover::after,nav a[aria-current]::after{transform:none;transform-origin:0 50%}
+  .small{min-height:46px;padding:.6rem 1.7rem;font-size:.9375rem}
+  .burger{display:none;width:48px;height:48px;margin-right:-10px;place-content:center;gap:9px}
+  .burger i{width:28px;height:2px;background:var(--white)}
+  .burger i+i{width:19px;justify-self:end;background:var(--gold)}
+  @media (max-width:860px){
+    nav{display:none}.burger{display:grid}.bar{gap:.5rem;height:76px}
+    .logo{margin-right:auto}.logo img{height:58px}
+    .head .small{opacity:0;visibility:hidden;transition:opacity var(--t-ui),visibility var(--t-ui)}
+    .head[data-solid] .bar{height:66px}
+  }
+
+  .menu{position:fixed;inset:0;width:100%;height:100dvh;background:var(--obsidian)}
+  .menu-in{min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 1rem) 1.25rem calc(env(safe-area-inset-bottom) + 1.75rem)}
+  .menu::before{content:"";position:absolute;right:-34vw;top:12%;width:104vw;aspect-ratio:1/1.1547;background:linear-gradient(160deg,var(--gold),transparent 65%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%,.7% 25.2%,.7% 74.8%,50% 99.4%,99.3% 74.8%,99.3% 25.2%,50% .6%,0 25%);opacity:.5}
+  .x{align-self:flex-end;width:48px;height:48px;display:grid;place-items:center}
+  .menu ul{margin-block:auto;padding-block:1rem;position:relative}
+  .menu li a{display:block;font:700 clamp(2.9rem,14.5vw,4.6rem)/1.06 var(--font-display);text-transform:uppercase}
+  .menu li a:active{color:var(--gold)}
+  .menu-foot{display:grid;gap:1rem;position:relative}
+  .menu-foot p{display:flex;flex-wrap:wrap;gap:0 1.5rem;color:#d6d2c9}
+  .menu[open]{animation:wipe .42s var(--ease)}
+  .menu[open] li,.menu[open] .menu-foot{animation:rise .6s calc(.08s + var(--i)*.05s) var(--ease) both}
+  .menu[data-closing]{animation:wipe .24s ease-in reverse forwards}
+  @keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}}
+</style>

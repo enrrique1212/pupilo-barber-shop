@@ -1,0 +1,37 @@
+---
+import { whatsappNumber } from '../config/business';
+import { faq } from '../data/faq';
+import { whatsappUrl } from '../lib/booking';
+import Icon from './Icon.astro';
+import Lineas from './Lineas.astro';
+---
+<section class="section" id="preguntas" data-section>
+  <div class="wrap cols">
+    <Lineas lines={['Antes de', '*venir.*']} />
+    <div data-reveal>
+      {faq.map((f) => (
+        <details name="faq">
+          <summary>{f.q}<Icon name="Plus" size={22} /></summary>
+          <div class="a"><p>{f.a}</p>
+            {f.ask && whatsappNumber && <a class="link gold" href={whatsappUrl(whatsappNumber, f.ask)} target="_blank" rel="noopener" data-track="whatsapp_abierto" data-from="preguntas"><span>Preguntar por WhatsApp</span></a>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  #preguntas{background:var(--carbon)}
+  .cols{display:grid;gap:2.5rem}
+  details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:72px;padding-block:1rem;cursor:pointer;list-style:none;font-weight:600;font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.35}
+  summary::-webkit-details-marker{display:none}
+  summary :global(svg){color:var(--gold);flex:none;transition:transform var(--t-ui) var(--ease)}
+  details[open] summary :global(svg){transform:rotate(135deg)}
+  summary:hover{color:var(--champagne)}
+  .a{padding-bottom:1.4rem;max-width:62ch;color:#c9c5bc}
+  details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size var(--t-ui) var(--ease),opacity var(--t-ui),content-visibility var(--t-ui) allow-discrete}
+  details[open]::details-content{block-size:auto;opacity:1}
+  @media (min-width:1000px){.cols{grid-template-columns:5fr 8fr;gap:5rem}.cols>:global(.title){position:sticky;top:120px;align-self:start}}
+</style>

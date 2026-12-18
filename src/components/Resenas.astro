@@ -1,0 +1,50 @@
+---
+import { business, mapsUrl, show } from '../config/business';
+import { ratingSummary, reviews } from '../data/reviews';
+import Icon from './Icon.astro';
+import Lineas from './Lineas.astro';
+const link = (business.reviewUrl && show(business.reviewUrl)) || mapsUrl;
+const when = (d: string) => new Intl.DateTimeFormat('es-DO', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
+---
+{reviews.length > 0 ? (
+  <section class="section" id="resenas" data-section aria-roledescription="carrusel">
+    <div class="wrap">
+      <header>
+        <Lineas lines={['Lo que dicen', '*nuestros clientes.*']} />
+        {ratingSummary && <p class="lead">{ratingSummary.average.toFixed(1)} de 5 en Google, según {ratingSummary.count} reseñas.</p>}
+        <div class="nav">
+          <button type="button" aria-label="Reseña anterior" data-rev="-1"><Icon name="ArrowLeft" /></button>
+          <button type="button" aria-label="Reseña siguiente" data-rev="1"><Icon name="ArrowRight" /></button>
+        </div>
+      </header>
+      <ul data-reviews tabindex="0" aria-label="Reseñas">
+        {reviews.map((r) => (
+          <li><blockquote>{r.text}</blockquote>
+            <p><b>{r.author}</b><br />{r.rating} de 5, {when(r.date)}. <a href={r.url} target="_blank" rel="noopener">{r.source}</a></p></li>
+        ))}
+      </ul>
+      {link && <a class="link gold" href={link} target="_blank" rel="noopener"><span>Dejar una reseña en Google</span></a>}
+    </div>
+  </section>
+) : link && (
+  <section class="ask" id="resenas" aria-label="Reseñas">
+    <div class="wrap in">
+      <p class="big" data-reveal>¿Ya te cortaste con nosotros? <span class="gold">Cuéntalo.</span></p>
+      <a class="btn btn--line" href={link} target="_blank" rel="noopener" data-track="mapa_clic"><span>Dejar mi reseña en Google</span></a>
+    </div>
+  </section>
+)}
+<style>
+  .ask{border-block:1px solid var(--line);background:var(--carbon)}
+  .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem;padding-block:clamp(2.75rem,5vw,4.5rem)}
+  .big{font:600 clamp(2rem,4.2vw,3.5rem)/1 var(--font-display);text-transform:uppercase;max-width:18ch}
+  header{display:grid;gap:1rem;grid-template-columns:1fr auto;align-items:end;margin-bottom:2.5rem}
+  header .lead{grid-column:1}
+  .nav{display:flex;gap:.5rem}
+  .nav button{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line)}
+  ul{display:flex;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-bottom:1.5rem}
+  li{flex:0 0 min(86%,560px);scroll-snap-align:start;border-top:1px solid var(--gold);padding-top:1.5rem}
+  blockquote{margin:0 0 1rem;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.5}
+  li p{color:var(--muted)}li b{color:var(--white)}li a{text-decoration:underline}
+  @media (max-width:620px){.in .btn{width:100%}}
+</style>

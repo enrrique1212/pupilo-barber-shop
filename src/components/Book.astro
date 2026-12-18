@@ -1,0 +1,14 @@
+---
+/**
+ * Botón de reservar. Con JavaScript abre el sistema de reservas con lo que se le
+ * indique; sin JavaScript es un enlace normal a WhatsApp.
+ */
+import { business, primaryPhone, whatsappNumber } from '../config/business';
+import { whatsappUrl } from '../lib/booking';
+interface Props { from: string; service?: string; style?: string; barber?: string; class?: string; label?: string; [k: string]: unknown }
+const { from, service, style, barber, class: cls = 'btn', label, ...rest } = Astro.props;
+const href = whatsappNumber
+  ? whatsappUrl(whatsappNumber, `Hola, ${business.name}. Me gustaría solicitar una cita.`)
+  : primaryPhone ? `tel:${primaryPhone.e164}` : '#ubicacion';
+---
+<a class={cls} href={href} data-book={from} data-service={service} data-style={style} data-barber={barber} aria-label={label} {...rest}><slot /></a>

@@ -1,0 +1,38 @@
+---
+import { barbers } from '../data/barbers';
+import { gallery } from '../data/gallery';
+import Book from './Book.astro';
+import Foto from './Foto.astro';
+import Lineas from './Lineas.astro';
+---
+<section class="section" id="equipo" data-section>
+  <div class="wrap">
+    <Lineas lines={['Las manos', 'detrás de *tu estilo.*']} />
+    <ul>
+      {barbers.map((b, i) => {
+        const work = gallery.filter((g) => b.work?.includes(g.id));
+        return (
+          <li data-reveal data-barber-card={b.id} style={`--i:${i}`}>
+            <figure><Foto name={b.photo} alt={`Retrato de ${b.name}`} sizes="(min-width:900px) 30vw, 92vw" /></figure>
+            <h3>{b.name}</h3>
+            <p>{b.specialty}</p>
+            {work.length > 0 && <div class="work">{work.map((g) => <Foto name={g.image} alt={g.alt} sizes="96px" widths={[200]} />)}</div>}
+            <div class="act">
+              <Book from="equipo" barber={b.id} class="link gold" label={`Reservar con ${b.name}`}><span>Reservar con este barbero</span></Book>
+              {b.instagram && <a class="link" href={`https://www.instagram.com/${b.instagram}/`} target="_blank" rel="noopener" data-track="instagram_clic"><span>Instagram</span></a>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+  ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:3rem 1.5rem;margin-top:3rem}
+  figure :global(img){width:100%;aspect-ratio:4/5;object-fit:cover}
+  h3{font:600 2rem/1 var(--font-display);text-transform:uppercase;margin-top:1.1rem}
+  p{color:var(--muted);margin-top:.35rem}
+  .act{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.4rem}
+  .work{display:flex;gap:.5rem;margin-top:.8rem}
+  .work :global(img){width:72px;height:72px;object-fit:cover}
+</style>

@@ -1,0 +1,78 @@
+{
+  "fecha": "2026-12-17",
+  "version": "mediana de 3",
+  "rows": [
+    {
+      "página": "Demostración",
+      "modo": "móvil",
+      "rendimiento": 100,
+      "accesibilidad": 100,
+      "prácticas": 100,
+      "seo": 66,
+      "LCP": "1.7 s",
+      "CLS": "0.039",
+      "TBT": "10 ms",
+      "peso": "Total size was 516 KiB"
+    },
+    {
+      "página": "Demostración",
+      "modo": "escritorio",
+      "rendimiento": 100,
+      "accesibilidad": 100,
+      "prácticas": 100,
+      "seo": 66,
+      "LCP": "0.4 s",
+      "CLS": "0",
+      "TBT": "0 ms",
+      "peso": "Total size was 624 KiB"
+    },
+    {
+      "página": "Producción",
+      "modo": "móvil",
+      "rendimiento": 100,
+      "accesibilidad": 100,
+      "prácticas": 100,
+      "seo": 100,
+      "LCP": "1.7 s",
+      "CLS": "0",
+      "TBT": "0 ms",
+      "peso": "Total size was 494 KiB"
+    },
+    {
+      "página": "Producción",
+      "modo": "escritorio",
+      "rendimiento": 100,
+      "accesibilidad": 100,
+      "prácticas": 100,
+      "seo": 100,
+      "LCP": "0.4 s",
+      "CLS": "0",
+      "TBT": "0 ms",
+      "peso": "Total size was 561 KiB"
+    },
+    {
+      "página": "Panel (demo)",
+      "modo": "móvil",
+      "rendimiento": 99,
+      "accesibilidad": 100,
+      "prácticas": 100,
+      "seo": 63,
+      "LCP": "2.1 s",
+      "CLS": "0",
+      "TBT": "0 ms",
+      "peso": "Total size was 193 KiB"
+    },
+    {
+      "página": "Panel (demo)",
+      "modo": "escritorio",
+      "rendimiento": 100,
+      "accesibilidad": 100,
+      "prácticas": 100,
+      "seo": 66,
+      "LCP": "0.5 s",
+      "CLS": "0",
+      "TBT": "0 ms",
+      "peso": "Total size was 193 KiB"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+---
+import { path } from '../lib/url';
+---
+<aside class="ck" data-consent hidden aria-label="Preferencias de privacidad">
+  <p>¿Nos permites medir visitas de forma anónima? No usamos publicidad. <a href={path('privacidad')}>Más información</a></p>
+  <div><button type="button" data-consent-set="no">No, gracias</button><button type="button" data-consent-set="si">Permitir</button></div>
+</aside>
+<style>
+  .ck{position:fixed;z-index:50;left:1rem;right:1rem;bottom:calc(1rem + var(--bar));max-width:440px;background:var(--surface);padding:1.25rem}
+  p{font-size:.9375rem}p a{text-decoration:underline}
+  div{display:flex;gap:1.5rem;margin-top:.5rem}
+  button{min-height:44px;font-weight:700}
+  button:hover{color:var(--champagne)}
+</style>

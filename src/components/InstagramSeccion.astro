@@ -1,0 +1,41 @@
+---
+import { business } from '../config/business';
+import { posts } from '../data/instagram';
+import Foto from './Foto.astro';
+import Icon from './Icon.astro';
+---
+<section class="ig" aria-labelledby="ig-t">
+  <div class="wrap top">
+    <h2 id="ig-t" data-reveal>Síguenos en Instagram <a href={business.instagram.url} target="_blank" rel="noopener" data-track="instagram_clic">@{business.instagram.handle}</a></h2>
+    <a class="btn btn--line" href={business.instagram.url} target="_blank" rel="noopener" data-track="instagram_clic"><Icon name="Instagram" /> <span>Ver perfil</span></a>
+  </div>
+  <ul>
+    {posts.map((p, i) => (
+      <li data-reveal="hex" style={`--i:${i}`}>
+        <a href={p.url} target="_blank" rel="noopener" data-track="instagram_clic" aria-label={`Ver en Instagram: ${p.alt}`}>
+          <Foto name={p.image} alt="" sizes="(min-width:900px) 24vw, 46vw" widths={[360, 640, 960]} />
+          <i><Icon name="ArrowUpRight" size={26} /></i>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .ig{padding-block:clamp(4.5rem,9vw,8rem);overflow:clip}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem}
+  h2{font:600 1.25rem/1.2 var(--font-body);color:var(--muted)}
+  h2 a{display:block;font:700 clamp(2.3rem,6.6vw,5.5rem)/1 var(--font-display);color:var(--white);letter-spacing:-.01em;margin-top:.5rem}
+  h2 a:hover{color:var(--champagne)}
+  ul{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;width:min(1560px,100% - 1.5rem);margin:3rem auto 0}
+  li{aspect-ratio:1/1.1547}
+  li:nth-child(even){translate:0 18%}
+  li a{position:relative;display:block}
+  li a{height:100%;clip-path:var(--hex);background:var(--graphite)}
+  li a :global(img){width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter var(--t-ui)}
+  li a :global(picture){display:block;height:100%}
+  li i{position:absolute;inset:0;display:grid;place-items:center;opacity:0;color:var(--champagne);transition:opacity var(--t-ui)}
+  li a:hover :global(img),li a:focus-visible :global(img){transform:scale(1.07);filter:brightness(.45)}
+  li a:hover i,li a:focus-visible i{opacity:1}
+  ul{padding-bottom:calc(25vw*.2)}
+  @media (max-width:760px){ul{grid-template-columns:repeat(2,1fr);padding-bottom:12vw}.top .btn{width:100%}}
+</style>

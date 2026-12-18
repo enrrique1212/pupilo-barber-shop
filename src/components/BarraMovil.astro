@@ -1,0 +1,20 @@
+---
+import { mapsUrl, primaryPhone } from '../config/business';
+import Book from './Book.astro';
+import Icon from './Icon.astro';
+---
+<div class="dock" data-dock>
+  {primaryPhone ? <a href={`tel:${primaryPhone.e164}`} data-track="llamar_clic"><Icon name="Phone" /><span>Llamar</span></a> : <i></i>}
+  <Book from="barra" class="btn"><span>Reservar cita</span></Book>
+  <a href={mapsUrl ?? '#ubicacion'} target={mapsUrl ? '_blank' : undefined} rel="noopener" data-track="mapa_clic"><Icon name="Navigation" /><span>Cómo llegar</span></a>
+</div>
+<style>
+  .dock{display:none}
+  @media (max-width:860px){
+    :global(:root){--bar:84px}
+    .dock{position:fixed;z-index:35;inset:auto 0 0;display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,auto) minmax(64px,1fr);align-items:center;gap:.25rem;padding:.6rem .5rem calc(.6rem + env(safe-area-inset-bottom));background:rgb(12 12 12/.92);border-top:1px solid rgb(245 243 238/.1);transform:translateY(110%);visibility:hidden;transition:transform var(--t-ui) var(--ease),visibility var(--t-ui)}
+    .dock[data-on]{transform:none;visibility:visible}
+    .dock>a:not(:global(.btn)){display:grid;justify-items:center;align-content:center;gap:.2rem;min-height:52px;font-size:.75rem;font-weight:600;color:#d6d2c9;text-align:center}
+    .dock>:global(.btn){min-height:52px;padding-inline:1.7rem;white-space:nowrap}
+  }
+</style>

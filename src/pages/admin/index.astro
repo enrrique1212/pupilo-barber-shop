@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Panel from '../../admin/Panel';
+import { business } from '../../config/business';
+import { features } from '../../config/features';
+import { path } from '../../lib/url';
+---
+<Base title={`Panel | ${business.name}`} description="Panel de administración." noindex>
+  {features.admin ? (
+    <>
+      <a class="skip" href="#contenido">Saltar al contenido</a>
+      <Panel client:only="react" />
+      <noscript><p style="padding:2rem">El panel necesita JavaScript.</p></noscript>
+    </>
+  ) : <main style="padding:2rem"><p>El panel está desactivado. <a href={path()}>Volver a la página</a></p></main>}
+</Base>
